@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings — Wanderlust</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Wander<span>lust</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="bookings.html">My Bookings</a></li>
+        <li><a href="about.html">About & Contact</a></li>
+        <li><a href="packages.html" class="nav-cta">Book Now</a></li>
+      </ul>
+      <button class="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <p style="color:rgba(255,255,255,0.6);font-size:.82rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">
+        <a href="index.html" style="color:rgba(255,255,255,0.5)">Home</a> / My Bookings
+      </p>
+      <h1>My Bookings</h1>
+      <p>Track, manage, and relive all your upcoming adventures.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start;">
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <h2 class="section-title" style="font-size:1.5rem;">Your Trips</h2>
+            <a href="packages.html" class="btn btn-primary btn-sm">+ Add New Trip</a>
+          </div>
+          <span class="title-line left"></span>
+          <div class="bookings-list" id="bookingsList"></div>
+        </div>
+
+        <aside style="position:sticky;top:88px;display:flex;flex-direction:column;gap:24px;">
+          <div class="form-card" style="padding:24px;">
+            <h3 style="font-family:var(--font-head);font-size:1.1rem;color:var(--navy);margin-bottom:16px;padding-bottom:12px;border-bottom:1.5px solid var(--sand-dark);">❤️ Saved Favorites</h3>
+            <div id="favoritesWidget"></div>
+            <a href="packages.html" style="display:block;margin-top:14px;font-size:.83rem;color:var(--terra);font-weight:600;">Browse packages →</a>
+          </div>
+          <div class="form-card" style="padding:24px;">
+            <h3 style="font-family:var(--font-head);font-size:1.1rem;color:var(--navy);margin-bottom:16px;padding-bottom:12px;border-bottom:1.5px solid var(--sand-dark);">📊 Your Travel Stats</h3>
+            <div id="travelStats"></div>
+          </div>
+          <div style="background:var(--navy);border-radius:var(--radius-md);padding:24px;color:var(--white);">
+            <div style="font-size:2rem;margin-bottom:10px;">🙋</div>
+            <h3 style="font-family:var(--font-head);font-size:1rem;margin-bottom:8px;">Need Help?</h3>
+            <p style="font-size:.83rem;color:rgba(255,255,255,0.7);margin-bottom:16px;line-height:1.6;">For changes or cancellations, our team is available 24/7.</p>
+            <a href="about.html#contact" class="btn btn-primary btn-sm">Contact Support</a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;">
+        <span>© 2025 Wanderlust Travel. All rights reserved.</span>
+        <span>Made with ❤️ for adventurers</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function renderStats() {
+      const bookings    = JSON.parse(localStorage.getItem('tms_bookings') || '[]');
+      const favs        = JSON.parse(localStorage.getItem('tms_favorites') || '[]');
+      const totalSpent  = bookings.reduce((s, b) => s + (b.price || 0), 0);
+      const destinations = [...new Set(bookings.map(b => b.destination))];
+      document.getElementById('travelStats').innerHTML = `
+        <div class="summary-row"><span class="label">Total Bookings</span><span class="value">${bookings.length}</span></div>
+        <div class="summary-row"><span class="label">Destinations</span><span class="value">${destinations.length}</span></div>
+        <div class="summary-row"><span class="label">Total Invested</span><span class="value">$${totalSpent.toLocaleString()}</span></div>
+        <div class="summary-row"><span class="label">Favorites Saved</span><span class="value">${favs.length}</span></div>`;
+    }
+    renderStats();
+  </script>
+</body>
+</html>

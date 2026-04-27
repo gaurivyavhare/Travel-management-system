@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Packages — Wanderlust</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Wander<span>lust</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="bookings.html">My Bookings</a></li>
+        <li><a href="about.html">About & Contact</a></li>
+        <li><a href="packages.html" class="nav-cta">Book Now</a></li>
+      </ul>
+      <button class="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <p style="color:rgba(255,255,255,0.6);font-size:.82rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">
+        <a href="index.html" style="color:rgba(255,255,255,0.5)">Home</a> / Packages
+      </p>
+      <h1>All Travel Packages</h1>
+      <p>Explore our full collection of curated experiences across the globe.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <input type="text" id="pkgSearch" placeholder="🔍  Search destination or keyword…">
+        <select id="pkgRegion">
+          <option value="">🌍 All Regions</option>
+          <option value="europe">🇪🇺 Europe</option>
+          <option value="asia">🌏 Asia</option>
+          <option value="africa">🌍 Africa</option>
+          <option value="americas">🌎 Americas</option>
+        </select>
+        <select id="pkgSort">
+          <option value="">Sort By</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+        <span class="results-count" id="resultsCount">Loading…</span>
+      </div>
+      <div class="packages-grid" id="packagesGrid"></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="container">
+      <h2>Can't Find Your Dream Trip?</h2>
+      <p>Our travel experts can craft a fully custom itinerary just for you.</p>
+      <a href="about.html#contact" class="btn btn-primary" style="padding:14px 32px;font-size:1rem;">Contact Us →</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;">
+        <span>© 2025 Wanderlust Travel. All rights reserved.</span>
+        <span>Made with ❤️ for adventurers</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
